@@ -23,8 +23,14 @@ function authorized(request: Request): boolean {
 /**
  * Google Merchant Center primary product feed (TSV).
  * Register as a scheduled fetch:
- *   https://www.megastockus.com/api/feeds/google-merchant?key=<GOOGLE_MERCHANT_FEED_SECRET>
+ *   https://megastockus.com/api/feeds/google-merchant?key=<GOOGLE_MERCHANT_FEED_SECRET>
  */
+export async function HEAD(request: Request) {
+  // Merchant Center probes with HEAD before GET; reuse GET auth/health checks.
+  const response = await GET(request);
+  return new NextResponse(null, { status: response.status, headers: response.headers });
+}
+
 export async function GET(request: Request) {
   if (!process.env.GOOGLE_MERCHANT_FEED_SECRET?.trim()) {
     return NextResponse.json(

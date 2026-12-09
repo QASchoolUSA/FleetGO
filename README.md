@@ -30,7 +30,7 @@ See [`.env.example`](.env.example):
 
 | Variable | Purpose |
 |----------|---------|
-| `NEXT_PUBLIC_SITE_URL` | Canonical site URL (prod: `https://www.megastockus.com`) |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL (prod: `https://megastockus.com`) |
 | `NEXT_PUBLIC_SANITY_*` | Sanity project / dataset |
 | `SANITY_API_READ_TOKEN` / `WRITE_TOKEN` | Optional until you connect Sanity |
 | `SANITY_REVALIDATE_SECRET` | On-demand revalidation webhook |
@@ -88,7 +88,7 @@ Set the same `INVENTORY_SYNC_SECRET` on the Convex deployment (`FLEETGO_SYNC_URL
 Primary product feed (TSV) for scheduled fetch on **megastockus.com**:
 
 ```text
-GET https://www.megastockus.com/api/feeds/google-merchant?key=<GOOGLE_MERCHANT_FEED_SECRET>
+GET https://megastockus.com/api/feeds/google-merchant?key=<GOOGLE_MERCHANT_FEED_SECRET>
 ```
 
 Domain verification meta is emitted from `GOOGLE_SITE_VERIFICATION` / Sanity `siteSettings.googleSiteVerification`.

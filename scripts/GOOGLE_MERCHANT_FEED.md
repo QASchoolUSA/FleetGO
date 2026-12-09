@@ -2,7 +2,7 @@
 
 FleetGo serves a **TSV primary feed** from the production Sanity catalog for scheduled pulls in Google Merchant Center free listings. The feed refuses sample data or a partial catalog.
 
-Canonical storefront (live): **https://www.megastockus.com**
+Canonical storefront (live): **https://megastockus.com**
 
 > Note: `massmarketus.com` was added in Vercel but has no working DNS yet. Product links and Merchant Center must use the live host above until DNS for any alternate domain is complete.
 
@@ -31,14 +31,14 @@ Set a long random secret in production (and `.env.local` for local tests):
 
 ```bash
 GOOGLE_MERCHANT_FEED_SECRET=your-long-random-secret
-NEXT_PUBLIC_SITE_URL=https://www.megastockus.com
+NEXT_PUBLIC_SITE_URL=https://megastockus.com
 GOOGLE_SITE_VERIFICATION=vc3oczqIUYx-ait-C-ZPLNa6SAQCuN8UkL5sO-ijF2Q
 ```
 
 Feed endpoint:
 
 ```text
-https://www.megastockus.com/api/feeds/google-merchant?key=<GOOGLE_MERCHANT_FEED_SECRET>
+https://megastockus.com/api/feeds/google-merchant?key=<GOOGLE_MERCHANT_FEED_SECRET>
 ```
 
 Auth alternatives:
@@ -57,7 +57,7 @@ Google needs to verify website ownership before products can serve.
    <meta name="google-site-verification" content="vc3oczqIUYx-ait-C-ZPLNa6SAQCuN8UkL5sO-ijF2Q" />
    ```
    Source: Sanity `siteSettings.googleSiteVerification`, or env `GOOGLE_SITE_VERIFICATION`, or the built-in default in `src/lib/seo.ts`.
-2. In [Google Merchant Center](https://merchants.google.com/) → Settings → Business information / Website → claim **megastockus.com** (or `www.megastockus.com`) and complete HTML-tag verification.
+2. In [Google Merchant Center](https://merchants.google.com/) → Settings → Business information / Website → claim **megastockus.com** (or `megastockus.com`) and complete HTML-tag verification.
 3. Also add/verify the property in [Google Search Console](https://search.google.com/search-console) for the same domain if prompted.
 
 ### If you intend to use massmarketus.com instead
@@ -85,7 +85,7 @@ Google needs to verify website ownership before products can serve.
 | `id` | Unique SKU-based ID (duplicate SKUs use a stable product-ID hash suffix; maximum 50 characters) |
 | `title` | product title |
 | `description` | description → shortDescription |
-| `link` | `https://www.megastockus.com/p/{slug}` |
+| `link` | `https://megastockus.com/p/{slug}` |
 | `image_link` | first image |
 | `additional_image_link` | remaining images (comma-separated) |
 | `availability` | stockStatus → `in_stock` / `out_of_stock` / `preorder` |
@@ -106,7 +106,7 @@ Eligibility skips: no image, price ≤ 0, no brand, neither valid GTIN nor MPN, 
 Edit [`src/lib/google/merchantFeedConfig.ts`](../src/lib/google/merchantFeedConfig.ts) for:
 
 - `googleProductCategory`
-- `siteUrl` (canonical host — currently `https://www.megastockus.com`)
+- `siteUrl` (canonical host — currently `https://megastockus.com`)
 - `shippingOriginZip` and `shippingService`
 - `maxAdditionalImages`
 

@@ -12,7 +12,7 @@ export const merchantFeedConfig = {
   /** Max additional images after the primary `image_link`. */
   maxAdditionalImages: 10,
   /** Always use the production storefront host in Merchant Center item links. */
-  siteUrl: "https://www.megastockus.com",
+  siteUrl: "https://megastockus.com",
   /**
    * Google product taxonomy path.
    * @see https://www.google.com/basepages/producttype/taxonomy.en-US.txt

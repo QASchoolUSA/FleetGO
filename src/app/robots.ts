@@ -6,7 +6,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        // Explicit allow for Merchant Center scheduled fetch (more specific than /api disallow).
+        allow: ["/", "/api/feeds/google-merchant"],
         disallow: ["/cart", "/checkout", "/order", "/studio", "/admin", "/api"],
       },
     ],

@@ -99,7 +99,7 @@ export async function POST(request: Request) {
 
     const origin = process.env.NEXT_PUBLIC_SITE_URL?.startsWith("https://")
       ? process.env.NEXT_PUBLIC_SITE_URL
-      : "https://www.megastockus.com";
+      : "https://megastockus.com";
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",

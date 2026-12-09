@@ -30,13 +30,14 @@ See [`.env.example`](.env.example):
 
 | Variable | Purpose |
 |----------|---------|
-| `NEXT_PUBLIC_SITE_URL` | Canonical site URL (sitemap, Stripe redirects) |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL (prod: `https://www.megastockus.com`) |
 | `NEXT_PUBLIC_SANITY_*` | Sanity project / dataset |
 | `SANITY_API_READ_TOKEN` / `WRITE_TOKEN` | Optional until you connect Sanity |
 | `SANITY_REVALIDATE_SECRET` | On-demand revalidation webhook |
 | `INVENTORY_SYNC_SECRET` | Shared Bearer secret for `POST /api/inventory/sync` and `GET /api/inventory/audit` from Convex |
 | `AUTO_PUBLISH` | Optional; default publish live (set `false` for Sanity drafts) |
 | `GOOGLE_MERCHANT_FEED_SECRET` | Auth for `GET /api/feeds/google-merchant` (Merchant Center scheduled fetch) |
+| `GOOGLE_SITE_VERIFICATION` | Google HTML-tag verification content for megastockus.com |
 | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Stripe publishable key |
 | `STRIPE_SECRET_KEY` | Stripe secret (test mode OK) |
 | `STRIPE_WEBHOOK_SECRET` | Stripe webhook signing secret |
@@ -84,11 +85,13 @@ Set the same `INVENTORY_SYNC_SECRET` on the Convex deployment (`FLEETGO_SYNC_URL
 
 ## Google Shopping (Merchant Center)
 
-Primary product feed (TSV) for scheduled fetch:
+Primary product feed (TSV) for scheduled fetch on **megastockus.com**:
 
 ```text
-GET /api/feeds/google-merchant?key=<GOOGLE_MERCHANT_FEED_SECRET>
+GET https://www.megastockus.com/api/feeds/google-merchant?key=<GOOGLE_MERCHANT_FEED_SECRET>
 ```
+
+Domain verification meta is emitted from `GOOGLE_SITE_VERIFICATION` / Sanity `siteSettings.googleSiteVerification`.
 
 Validate locally with `npm run export:google-merchant` (writes `exports/google-merchant.tsv` + report). Setup steps: [`scripts/GOOGLE_MERCHANT_FEED.md`](scripts/GOOGLE_MERCHANT_FEED.md).
 

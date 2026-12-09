@@ -129,7 +129,7 @@ ${warningLines || "| — | — | none |"}
 ## Next steps
 
 1. Fix skipped rows (images, brand, GTIN or MPN, package profiles) in Sanity / Convex sync.
-2. Deploy the live feed: \`GET https://www.massmarketus.com/api/feeds/google-merchant?key=…\`
+2. Deploy the live feed: \`GET https://megastockus.com/api/feeds/google-merchant?key=…\`
 3. In Merchant Center → Products → Feeds → scheduled fetch (see \`scripts/GOOGLE_MERCHANT_FEED.md\`).
 `;
 

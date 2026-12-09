@@ -11,7 +11,7 @@ export const siteSettings: SiteSettings = {
   phone: "(800) 555-0188",
   email: "parts@fleetgo.com",
   address: "1200 Commerce Blvd, Dallas, TX 75201",
-  googleSiteVerification: "vWidhnGHGeLERV3o7OJaP5DmShNmif-L3CyVEL7M6EI",
+  googleSiteVerification: "vc3oczqIUYx-ait-C-ZPLNa6SAQCuN8UkL5sO-ijF2Q",
 };
 
 export const categories: CatalogCategory[] = [

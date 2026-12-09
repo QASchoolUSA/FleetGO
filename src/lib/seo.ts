@@ -16,7 +16,7 @@ const defaultOgImage = {
 
 const DEFAULT_GOOGLE_SITE_VERIFICATION =
   process.env.GOOGLE_SITE_VERIFICATION?.trim() ||
-  "vWidhnGHGeLERV3o7OJaP5DmShNmif-L3CyVEL7M6EI";
+  "vc3oczqIUYx-ait-C-ZPLNa6SAQCuN8UkL5sO-ijF2Q";
 
 export function baseMetadata(settings?: {
   siteName?: string;

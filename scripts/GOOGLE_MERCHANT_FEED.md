@@ -32,7 +32,7 @@ Set a long random secret in production (and `.env.local` for local tests):
 ```bash
 GOOGLE_MERCHANT_FEED_SECRET=your-long-random-secret
 NEXT_PUBLIC_SITE_URL=https://www.megastockus.com
-GOOGLE_SITE_VERIFICATION=vWidhnGHGeLERV3o7OJaP5DmShNmif-L3CyVEL7M6EI
+GOOGLE_SITE_VERIFICATION=vc3oczqIUYx-ait-C-ZPLNa6SAQCuN8UkL5sO-ijF2Q
 ```
 
 Feed endpoint:
@@ -54,7 +54,7 @@ Google needs to verify website ownership before products can serve.
 
 1. The homepage already emits:
    ```html
-   <meta name="google-site-verification" content="vWidhnGHGeLERV3o7OJaP5DmShNmif-L3CyVEL7M6EI" />
+   <meta name="google-site-verification" content="vc3oczqIUYx-ait-C-ZPLNa6SAQCuN8UkL5sO-ijF2Q" />
    ```
    Source: Sanity `siteSettings.googleSiteVerification`, or env `GOOGLE_SITE_VERIFICATION`, or the built-in default in `src/lib/seo.ts`.
 2. In [Google Merchant Center](https://merchants.google.com/) → Settings → Business information / Website → claim **megastockus.com** (or `www.megastockus.com`) and complete HTML-tag verification.

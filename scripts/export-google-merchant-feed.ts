@@ -12,17 +12,19 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { config as loadEnv } from "dotenv";
-import { getCatalog } from "../src/lib/catalog/adapter";
-import { buildMerchantFeed } from "../src/lib/google/merchantFeed";
-import { merchantFeedConfig } from "../src/lib/google/merchantFeedConfig";
-import { getPackageProfileForProduct } from "../src/lib/shipping/packageProfiles";
 
+// Load env BEFORE importing catalog adapters (Sanity project id is read at module init).
 loadEnv({ path: ".env.local" });
 loadEnv();
 
 const OUT_DIR = join(process.cwd(), "exports");
 
 async function main() {
+  const { getCatalog } = await import("../src/lib/catalog/adapter");
+  const { buildMerchantFeed } = await import("../src/lib/google/merchantFeed");
+  const { merchantFeedConfig } = await import("../src/lib/google/merchantFeedConfig");
+  const { getPackageProfileForProduct } = await import("../src/lib/shipping/packageProfiles");
+
   const catalog = getCatalog();
   const products = await catalog.getProducts();
   const source = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID
@@ -79,6 +81,7 @@ ${source}
 | Currency | ${merchantFeedConfig.currency} |
 | google_product_category | ${merchantFeedConfig.googleProductCategory} |
 | Shipping origin / service | ${merchantFeedConfig.shippingOriginZip} / ${merchantFeedConfig.shippingService} |
+| Canonical site | ${merchantFeedConfig.siteUrl} |
 
 ## Counts
 
@@ -125,8 +128,8 @@ ${warningLines || "| — | — | none |"}
 
 ## Next steps
 
-1. Fix skipped rows (images, brand, GTIN or MPN) in Sanity / Convex sync.
-2. Deploy the live feed: \`GET /api/feeds/google-merchant?key=…\`
+1. Fix skipped rows (images, brand, GTIN or MPN, package profiles) in Sanity / Convex sync.
+2. Deploy the live feed: \`GET https://www.massmarketus.com/api/feeds/google-merchant?key=…\`
 3. In Merchant Center → Products → Feeds → scheduled fetch (see \`scripts/GOOGLE_MERCHANT_FEED.md\`).
 `;
 

@@ -2,6 +2,10 @@
 
 FleetGo serves a **TSV primary feed** from the production Sanity catalog for scheduled pulls in Google Merchant Center free listings. The feed refuses sample data or a partial catalog.
 
+Canonical storefront (live): **https://www.megastockus.com**
+
+> Note: `massmarketus.com` was added in Vercel but has no working DNS yet. Product links and Merchant Center must use the live host above until DNS for any alternate domain is complete.
+
 ## Local validation
 
 1. Ensure Sanity is configured with the production catalog. Local sample data is not suitable for launch validation.
@@ -27,12 +31,14 @@ Set a long random secret in production (and `.env.local` for local tests):
 
 ```bash
 GOOGLE_MERCHANT_FEED_SECRET=your-long-random-secret
+NEXT_PUBLIC_SITE_URL=https://www.megastockus.com
+GOOGLE_SITE_VERIFICATION=vWidhnGHGeLERV3o7OJaP5DmShNmif-L3CyVEL7M6EI
 ```
 
 Feed endpoint:
 
 ```text
-https://www.fleetgollc.com/api/feeds/google-merchant?key=<GOOGLE_MERCHANT_FEED_SECRET>
+https://www.megastockus.com/api/feeds/google-merchant?key=<GOOGLE_MERCHANT_FEED_SECRET>
 ```
 
 Auth alternatives:
@@ -42,15 +48,33 @@ Auth alternatives:
 
 Unauthenticated requests return `401`. Missing secret returns `503`.
 
+## Domain verification
+
+Google needs to verify website ownership before products can serve.
+
+1. The homepage already emits:
+   ```html
+   <meta name="google-site-verification" content="vWidhnGHGeLERV3o7OJaP5DmShNmif-L3CyVEL7M6EI" />
+   ```
+   Source: Sanity `siteSettings.googleSiteVerification`, or env `GOOGLE_SITE_VERIFICATION`, or the built-in default in `src/lib/seo.ts`.
+2. In [Google Merchant Center](https://merchants.google.com/) → Settings → Business information / Website → claim **megastockus.com** (or `www.megastockus.com`) and complete HTML-tag verification.
+3. Also add/verify the property in [Google Search Console](https://search.google.com/search-console) for the same domain if prompted.
+
+### If you intend to use massmarketus.com instead
+
+1. At the registrar, set Vercel nameservers (`ns1.vercel-dns.com`, `ns2.vercel-dns.com`) **or** A/CNAME records from `npx vercel domains verify massmarketus.com`.
+2. Update `merchantFeedConfig.siteUrl` and production `NEXT_PUBLIC_SITE_URL` to `https://www.massmarketus.com`.
+3. Redeploy, then claim that domain in Merchant Center.
+
 ## Merchant Center setup
 
-1. Open [Google Merchant Center](https://merchants.google.com/) for the account that already claims **fleetgollc.com**.
-2. Add a primary source using **Scheduled fetch**. Keep the existing Merchant API source unchanged.
+1. Open [Google Merchant Center](https://merchants.google.com/) for the account that claims **megastockus.com**.
+2. Add a primary source using **Scheduled fetch**. Keep any existing Merchant API source unchanged if present.
 3. File URL: the live feed URL above (include the `key`); file type **TSV**; schedule daily; country US, language English, destination Free listings.
 4. Configure USPS Ground Advantage rates from origin ZIP 33844 and match each `shipping_label` group to its nonstandard-fee adjustment.
 5. Configure a 30-day returns policy with free return shipping, and ensure the website policy matches.
 6. Confirm:
-   - Website claimed / verified
+   - Website claimed / verified for **megastockus.com**
    - Free listings enabled; no paid Shopping ads are configured by this integration
 7. After the first fetch, open **Diagnostics** / disapprovals and reconcile with `google-merchant-report.md`.
 
@@ -61,7 +85,7 @@ Unauthenticated requests return `401`. Missing secret returns `503`.
 | `id` | Unique SKU-based ID (duplicate SKUs use a stable product-ID hash suffix; maximum 50 characters) |
 | `title` | product title |
 | `description` | description → shortDescription |
-| `link` | `https://www.fleetgollc.com/p/{slug}` |
+| `link` | `https://www.megastockus.com/p/{slug}` |
 | `image_link` | first image |
 | `additional_image_link` | remaining images (comma-separated) |
 | `availability` | stockStatus → `in_stock` / `out_of_stock` / `preorder` |
@@ -82,7 +106,7 @@ Eligibility skips: no image, price ≤ 0, no brand, neither valid GTIN nor MPN, 
 Edit [`src/lib/google/merchantFeedConfig.ts`](../src/lib/google/merchantFeedConfig.ts) for:
 
 - `googleProductCategory`
-- `siteUrl` (canonical host)
+- `siteUrl` (canonical host — currently `https://www.megastockus.com`)
 - `shippingOriginZip` and `shippingService`
 - `maxAdditionalImages`
 

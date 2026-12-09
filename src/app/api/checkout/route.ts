@@ -39,9 +39,19 @@ export async function POST(request: Request) {
     const shippingQuote = await quoteCartShipping(items, shippingAddress.postalCode);
 
     const catalog = getCatalog();
-    const line_items: NonNullable<
-      Parameters<typeof stripe.checkout.sessions.create>[0]["line_items"]
-    > = [];
+    const line_items: Array<{
+      quantity: number;
+      price_data: {
+        currency: string;
+        unit_amount: number;
+        product_data: {
+          name: string;
+          description?: string;
+          images?: string[];
+          metadata?: Record<string, string>;
+        };
+      };
+    }> = [];
 
     for (const item of items) {
       const product = await catalog.getProductBySlug(item.slug);
@@ -89,7 +99,7 @@ export async function POST(request: Request) {
 
     const origin = process.env.NEXT_PUBLIC_SITE_URL?.startsWith("https://")
       ? process.env.NEXT_PUBLIC_SITE_URL
-      : "https://www.fleetgollc.com";
+      : "https://www.megastockus.com";
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",

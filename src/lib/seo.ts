@@ -14,6 +14,10 @@ const defaultOgImage = {
   alt: "FleetGo — Auto and semi truck parts",
 };
 
+const DEFAULT_GOOGLE_SITE_VERIFICATION =
+  process.env.GOOGLE_SITE_VERIFICATION?.trim() ||
+  "vWidhnGHGeLERV3o7OJaP5DmShNmif-L3CyVEL7M6EI";
+
 export function baseMetadata(settings?: {
   siteName?: string;
   tagline?: string;
@@ -27,8 +31,10 @@ export function baseMetadata(settings?: {
     "Shop auto and semi truck parts online. Fast search, vehicle fitment, and reliable delivery from FleetGo.";
 
   const verification: Metadata["verification"] = {};
-  if (settings?.googleSiteVerification) {
-    verification.google = settings.googleSiteVerification;
+  const googleVerification =
+    settings?.googleSiteVerification?.trim() || DEFAULT_GOOGLE_SITE_VERIFICATION;
+  if (googleVerification) {
+    verification.google = googleVerification;
   }
   if (settings?.bingSiteVerification) {
     verification.other = { "msvalidate.01": settings.bingSiteVerification };

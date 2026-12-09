@@ -23,7 +23,7 @@ function authorized(request: Request): boolean {
 /**
  * Google Merchant Center primary product feed (TSV).
  * Register as a scheduled fetch:
- *   https://www.fleetgollc.com/api/feeds/google-merchant?key=<GOOGLE_MERCHANT_FEED_SECRET>
+ *   https://www.megastockus.com/api/feeds/google-merchant?key=<GOOGLE_MERCHANT_FEED_SECRET>
  */
 export async function GET(request: Request) {
   if (!process.env.GOOGLE_MERCHANT_FEED_SECRET?.trim()) {

@@ -353,7 +353,7 @@
   },
   {
     "sourceSku": "AP9615",
-    "sourceTitle": "Auveco Pak #10 × 3/4 in. Hex Washer Head Teks Tapping Screws (8-Pack) AP9615",
+    "sourceTitle": "Auveco Pak #10 \u00d7 3/4 in. Hex Washer Head Teks Tapping Screws (8-Pack) AP9615",
     "weightLb": 1.0,
     "lengthIn": 9.0,
     "widthIn": 7.0,
@@ -375,7 +375,7 @@
   },
   {
     "sourceSku": "AP10823",
-    "sourceTitle": "Auveco Pak 1/4-20 × 7/8 in. Hex Head SEMS Body Bolts (5-Pack) AP10823",
+    "sourceTitle": "Auveco Pak 1/4-20 \u00d7 7/8 in. Hex Head SEMS Body Bolts (5-Pack) AP10823",
     "weightLb": 1.0,
     "lengthIn": 9.0,
     "widthIn": 7.0,
@@ -386,7 +386,7 @@
   },
   {
     "sourceSku": "AP8301",
-    "sourceTitle": "Auveco Pak 3/16 in. Aluminum Pan-L Blind Rivets 1/4–3/8 in. Grip (10-Pack) AP8301",
+    "sourceTitle": "Auveco Pak 3/16 in. Aluminum Pan-L Blind Rivets 1/4\u20133/8 in. Grip (10-Pack) AP8301",
     "weightLb": 1.0,
     "lengthIn": 9.0,
     "widthIn": 7.0,
@@ -397,7 +397,7 @@
   },
   {
     "sourceSku": "AP8311",
-    "sourceTitle": "Auveco Pak 3/16 in. Aluminum Pan-L Blind Rivets 1/8–1/4 in. Grip (10-Pack) AP8311",
+    "sourceTitle": "Auveco Pak 3/16 in. Aluminum Pan-L Blind Rivets 1/8\u20131/4 in. Grip (10-Pack) AP8311",
     "weightLb": 1.0,
     "lengthIn": 9.0,
     "widthIn": 7.0,
@@ -463,7 +463,7 @@
   },
   {
     "sourceSku": "AP18340",
-    "sourceTitle": "Auveco Pak M4.8-1.61 × 15 mm Phillips Truss Head Tapping Screws (8-Pack) AP18340",
+    "sourceTitle": "Auveco Pak M4.8-1.61 \u00d7 15 mm Phillips Truss Head Tapping Screws (8-Pack) AP18340",
     "weightLb": 1.0,
     "lengthIn": 9.0,
     "widthIn": 7.0,
@@ -474,7 +474,7 @@
   },
   {
     "sourceSku": "AP12066",
-    "sourceTitle": "Auveco Pak M6-1.0 × 25 mm Hex Head SEMS Body Bolts (4-Pack) AP12066",
+    "sourceTitle": "Auveco Pak M6-1.0 \u00d7 25 mm Hex Head SEMS Body Bolts (4-Pack) AP12066",
     "weightLb": 1.0,
     "lengthIn": 9.0,
     "widthIn": 7.0,
@@ -485,7 +485,7 @@
   },
   {
     "sourceSku": "AP17980",
-    "sourceTitle": "Auveco Pak M6-1.81 × 16 mm Phillips Hex Washer License Plate Screws (7-Pack) AP17980",
+    "sourceTitle": "Auveco Pak M6-1.81 \u00d7 16 mm Phillips Hex Washer License Plate Screws (7-Pack) AP17980",
     "weightLb": 1.0,
     "lengthIn": 9.0,
     "widthIn": 7.0,
@@ -496,7 +496,7 @@
   },
   {
     "sourceSku": "AP16960",
-    "sourceTitle": "Auveco Pak M6-1.81 × 20 mm Phillips Hex Washer License Plate Screws (6-Pack) AP16960",
+    "sourceTitle": "Auveco Pak M6-1.81 \u00d7 20 mm Phillips Hex Washer License Plate Screws (6-Pack) AP16960",
     "weightLb": 1.0,
     "lengthIn": 9.0,
     "widthIn": 7.0,
@@ -584,7 +584,7 @@
   },
   {
     "sourceSku": "40066",
-    "sourceTitle": "CURT 2 in. Chrome Trailer Hitch Ball (1 in. × 2-1/8 in. Shank, 6,000 lb) 40066",
+    "sourceTitle": "CURT 2 in. Chrome Trailer Hitch Ball (1 in. \u00d7 2-1/8 in. Shank, 6,000 lb) 40066",
     "weightLb": 2.5,
     "lengthIn": 8.0,
     "widthIn": 7.0,
@@ -595,7 +595,7 @@
   },
   {
     "sourceSku": "40067",
-    "sourceTitle": "CURT 2-5/16 in. Chrome Trailer Hitch Ball (1 in. × 2-1/8 in. Shank, 7,500 lb) 40067",
+    "sourceTitle": "CURT 2-5/16 in. Chrome Trailer Hitch Ball (1 in. \u00d7 2-1/8 in. Shank, 7,500 lb) 40067",
     "weightLb": 5.0,
     "lengthIn": 12.0,
     "widthIn": 10.0,
@@ -771,7 +771,7 @@
   },
   {
     "sourceSku": "13819",
-    "sourceTitle": "Carquest Engine Coolant Thermostat 13819 (195°F)",
+    "sourceTitle": "Carquest Engine Coolant Thermostat 13819 (195\u00b0F)",
     "weightLb": 3.0,
     "lengthIn": 11.0,
     "widthIn": 9.0,
@@ -2146,7 +2146,7 @@
   },
   {
     "sourceSku": "ST30RD-25",
-    "sourceTitle": "WVE Female Bullet Terminal ST30RD-25 (25 Pack, 22–18 Gauge Red)",
+    "sourceTitle": "WVE Female Bullet Terminal ST30RD-25 (25 Pack, 22\u201318 Gauge Red)",
     "weightLb": 1.0,
     "lengthIn": 9.0,
     "widthIn": 7.0,
@@ -2187,5 +2187,82 @@
     "confidence": "low",
     "weightBasis": "Source-reported product weight + 0.5 lb packaging allowance",
     "dimensionsBasis": "Product-category parcel profile (proxy)"
+  },
+  {
+    "sourceSku": "924-707",
+    "sourceTitle": "Dorman OE Solutions Transmission Shift Interlock Solenoid 924-707",
+    "weightLb": 0.55,
+    "lengthIn": 4.0,
+    "widthIn": 3.0,
+    "heightIn": 2.0,
+    "confidence": "medium",
+    "weightBasis": "Source-reported item weight 0.05 lb + 0.5 lb packaging allowance",
+    "dimensionsBasis": "Source-reported package dimensions 3.19\u00d72.8\u00d71.34 in rounded up"
+  },
+  {
+    "sourceSku": "15-10798-01",
+    "sourceTitle": "Victor Reinz Fuel Injection Plenum Gasket Set 15-10798-01",
+    "weightLb": 1.0,
+    "lengthIn": 9.0,
+    "widthIn": 7.0,
+    "heightIn": 4.0,
+    "confidence": "low",
+    "weightBasis": "Product-category parcel profile: gasket_set",
+    "dimensionsBasis": "Product-category parcel profile (proxy)"
+  },
+  {
+    "sourceSku": "11-10740-01",
+    "sourceTitle": "Victor Reinz Fuel Injection Plenum Gasket Set 11-10740-01",
+    "weightLb": 1.0,
+    "lengthIn": 9.0,
+    "widthIn": 7.0,
+    "heightIn": 4.0,
+    "confidence": "low",
+    "weightBasis": "Product-category parcel profile: gasket_set",
+    "dimensionsBasis": "Product-category parcel profile (proxy)"
+  },
+  {
+    "sourceSku": "ARA2339",
+    "sourceTitle": "Carquest Premium ABS Wheel Speed Sensor ARA2339",
+    "weightLb": 1.0,
+    "lengthIn": 9.0,
+    "widthIn": 7.0,
+    "heightIn": 4.0,
+    "confidence": "low",
+    "weightBasis": "Product-category parcel profile: small_electrical",
+    "dimensionsBasis": "Product-category parcel profile (proxy)"
+  },
+  {
+    "sourceSku": "SBA5377",
+    "sourceTitle": "Engine Oil Pressure Switch SBA5377",
+    "weightLb": 1.0,
+    "lengthIn": 9.0,
+    "widthIn": 7.0,
+    "heightIn": 4.0,
+    "confidence": "low",
+    "weightBasis": "Product-category parcel profile: small_electrical",
+    "dimensionsBasis": "Product-category parcel profile (proxy)"
+  },
+  {
+    "sourceSku": "41782",
+    "sourceTitle": "CURT 41782 1-7/8 and 2-Inch Chrome Steel Switch Ball Set  Up to 6 000 lbs. GTW",
+    "weightLb": 5.0,
+    "lengthIn": 12.0,
+    "widthIn": 10.0,
+    "heightIn": 8.0,
+    "confidence": "low",
+    "weightBasis": "Product-category parcel profile: hitch_ball_set (comparable CURT 40067)",
+    "dimensionsBasis": "Product-category parcel profile (proxy)"
+  },
+  {
+    "sourceSku": "SBA2022",
+    "sourceTitle": "Carquest Premium Engine Oil Pressure Switch SBA2022",
+    "weightLb": 0.75,
+    "lengthIn": 3.0,
+    "widthIn": 2.0,
+    "heightIn": 2.0,
+    "confidence": "medium",
+    "weightBasis": "Product-category parcel profile: small_electrical + packaging allowance",
+    "dimensionsBasis": "Source-reported package dimensions 2.9\u00d71.5\u00d71.2 in rounded up"
   }
 ]

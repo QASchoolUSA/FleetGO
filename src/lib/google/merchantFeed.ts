@@ -200,6 +200,7 @@ export function buildMerchantFeed(products: CatalogProduct[]): {
     const result = mapProductToMerchantFeed(product, duplicateIdentifier);
     if (result.ok && usedIds.has(result.row.id)) {
       skipped.push({
+        ok: false,
         productId: result.row.id,
         title: result.row.title,
         reasons: ["duplicate_id"],

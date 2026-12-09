@@ -5,7 +5,7 @@ export const siteSettings = defineType({
   title: "Site Settings",
   type: "document",
   fields: [
-    defineField({ name: "siteName", type: "string", initialValue: "FleetGo" }),
+    defineField({ name: "siteName", type: "string", initialValue: "MegaStockUS" }),
     defineField({ name: "tagline", type: "string" }),
     defineField({ name: "phone", type: "string" }),
     defineField({ name: "email", type: "string" }),

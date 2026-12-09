@@ -1,6 +1,6 @@
 import { buildTheme } from "@sanity/themer";
 
-/** FleetGo storefront palette (from src/app/globals.css) — white / Apollo blue / scarlet */
+/** MegaStockUS storefront palette (from src/app/globals.css) — white / Apollo blue / scarlet */
 const navy = "#1342a8";
 const navyDeep = "#0e2f7a";
 const field = "#1b54d4";

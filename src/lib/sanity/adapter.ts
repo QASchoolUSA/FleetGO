@@ -135,7 +135,7 @@ export const sanityAdapter: CatalogAdapter = {
   async getSiteSettings() {
     if (!sanityClient) {
       return {
-        siteName: "FleetGo",
+        siteName: "MegaStockUS",
         tagline: "Auto & semi truck parts, delivered with confidence.",
       };
     }
@@ -149,7 +149,7 @@ export const sanityAdapter: CatalogAdapter = {
       bingSiteVerification?: string;
     } | null>(siteSettingsQuery);
     return {
-      siteName: d?.siteName || "FleetGo",
+      siteName: d?.siteName || "MegaStockUS",
       tagline: d?.tagline || "Auto & semi truck parts, delivered with confidence.",
       phone: d?.phone,
       email: d?.email,

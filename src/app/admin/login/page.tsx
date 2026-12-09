@@ -45,7 +45,7 @@ function LoginForm() {
           Restricted
         </p>
         <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[var(--navy)]">
-          FleetGo Ops
+          MegaStockUS Ops
         </h1>
         <p className="mt-2 text-sm text-[var(--ink-muted)]">
           Enter the admin password to review live stock and manifest gaps.

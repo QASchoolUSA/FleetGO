@@ -11,7 +11,7 @@ const defaultOgImage = {
   url: "/og.jpg",
   width: 1200,
   height: 630,
-  alt: "FleetGo — Auto and semi truck parts",
+  alt: "MegaStockUS — Auto and semi truck parts",
 };
 
 const DEFAULT_GOOGLE_SITE_VERIFICATION =
@@ -24,11 +24,11 @@ export function baseMetadata(settings?: {
   googleSiteVerification?: string;
   bingSiteVerification?: string;
 }): Metadata {
-  const siteName = settings?.siteName || "FleetGo";
+  const siteName = settings?.siteName || "MegaStockUS";
   const title = `${siteName} | Auto & Semi Truck Parts`;
   const description =
     settings?.tagline ||
-    "Shop auto and semi truck parts online. Fast search, vehicle fitment, and reliable delivery from FleetGo.";
+    "Shop auto and semi truck parts online. Fast search, vehicle fitment, and reliable delivery from MegaStockUS.";
 
   const verification: Metadata["verification"] = {};
   const googleVerification =
@@ -78,7 +78,7 @@ export function productMetadata(product: CatalogProduct): Metadata {
   const description =
     product.shortDescription ||
     product.description.slice(0, 155) ||
-    `Buy ${product.title} at FleetGo. SKU ${product.sku}.`;
+    `Buy ${product.title} at MegaStockUS. SKU ${product.sku}.`;
   const images = product.images[0]?.url
     ? [
         {
@@ -98,7 +98,7 @@ export function productMetadata(product: CatalogProduct): Metadata {
       title,
       description,
       url: absoluteUrl(`/p/${product.slug}`),
-      siteName: "FleetGo",
+      siteName: "MegaStockUS",
       type: "website",
       images,
     },

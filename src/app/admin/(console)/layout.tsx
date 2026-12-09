@@ -15,7 +15,7 @@ export default function AdminConsoleLayout({
               href="/admin"
               className="font-[family-name:var(--font-display)] text-xl font-semibold tracking-tight text-[var(--navy)]"
             >
-              FleetGo Ops
+              MegaStockUS Ops
             </Link>
             <nav className="hidden text-sm text-[var(--ink-muted)] sm:block">
               <Link href="/admin" className="hover:text-[var(--ink)]">

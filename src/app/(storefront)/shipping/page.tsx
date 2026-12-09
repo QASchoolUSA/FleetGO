@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Shipping",
-  description: "FleetGo U.S. shipping rates, delivery timing, and package details.",
+  description: "MegaStockUS U.S. shipping rates, delivery timing, and package details.",
   alternates: { canonical: "/shipping" },
 };
 

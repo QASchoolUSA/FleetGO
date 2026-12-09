@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "FleetGo Studio",
+  title: "MegaStockUS Studio",
   robots: { index: false, follow: false },
 };
 

@@ -10,7 +10,7 @@ const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
 
 export default defineConfig({
   name: "fleetgo",
-  title: "FleetGo",
+  title: "MegaStockUS",
   icon: FleetGoIcon,
   projectId,
   dataset,

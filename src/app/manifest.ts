@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "FleetGo",
-    short_name: "FleetGo",
+    name: "MegaStockUS",
+    short_name: "MegaStockUS",
     description: "Auto and semi truck parts ecommerce",
     start_url: "/",
     display: "standalone",

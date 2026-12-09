@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Talk to FleetGo parts specialists by phone or email.",
+  description: "Talk to MegaStockUS parts specialists by phone or email.",
   alternates: { canonical: "/contact" },
 };
 
@@ -27,8 +27,8 @@ export default function ContactPage() {
         <div>
           <dt className="font-medium text-[var(--navy)]">Email</dt>
           <dd>
-            <a href="mailto:parts@fleetgo.com" className="text-[var(--field)] hover:underline">
-              parts@fleetgo.com
+            <a href="mailto:parts@megastockus.com" className="text-[var(--field)] hover:underline">
+              parts@megastockus.com
             </a>
           </dd>
         </div>

@@ -5,7 +5,7 @@ Exports the live Sanity web catalog into Amazon Seller Central flat files for **
 ## Generate the files
 
 1. Ensure `.env.local` has `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET` (see `.env.example`). Add `SANITY_API_READ_TOKEN` if the dataset is private.
-2. Prefer publishing the real catalog to Sanity first (Convex inventory sync → FleetGo). If Sanity has **0** products, the script falls back to `src/lib/catalog/sample-data.ts` (same behavior as the storefront).
+2. Prefer publishing the real catalog to Sanity first (Convex inventory sync → MegaStockUS). If Sanity has **0** products, the script falls back to `src/lib/catalog/sample-data.ts` (same behavior as the storefront).
 3. From the FLEETGO repo root:
 
 ```bash

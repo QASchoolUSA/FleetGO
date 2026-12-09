@@ -1,5 +1,5 @@
 /**
- * Seeds Sanity with sample FleetGo catalog data.
+ * Seeds Sanity with sample MegaStockUS catalog data.
  * Requires NEXT_PUBLIC_SANITY_PROJECT_ID + SANITY_API_WRITE_TOKEN.
  *
  * Usage: npm run seed
@@ -25,7 +25,7 @@ const token = process.env.SANITY_API_WRITE_TOKEN;
 async function main() {
   if (!projectId || projectId === "your_project_id" || !token) {
     console.log(`
-FleetGo seed skipped — Sanity credentials not configured.
+MegaStockUS seed skipped — Sanity credentials not configured.
 
 The storefront already ships with ${products.length} sample products from
 src/lib/catalog/sample-data.ts when Sanity is not configured.

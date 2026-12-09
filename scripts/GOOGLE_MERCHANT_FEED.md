@@ -1,6 +1,6 @@
 # Google Merchant Center product feed
 
-FleetGo serves a **TSV primary feed** from the production Sanity catalog for scheduled pulls in Google Merchant Center free listings. The feed refuses sample data or a partial catalog.
+MegaStockUS serves a **TSV primary feed** from the production Sanity catalog for scheduled pulls in Google Merchant Center free listings. The feed refuses sample data or a partial catalog.
 
 Canonical storefront (live): **https://megastockus.com**
 
@@ -80,7 +80,7 @@ Google needs to verify website ownership before products can serve.
 
 ## Attribute mapping
 
-| GMC column | FleetGo source |
+| GMC column | MegaStockUS source |
 |------------|----------------|
 | `id` | Unique SKU-based ID (duplicate SKUs use a stable product-ID hash suffix; maximum 50 characters) |
 | `title` | product title |

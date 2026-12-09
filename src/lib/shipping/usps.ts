@@ -105,7 +105,7 @@ export async function getGroundAdvantageRateCents(
   const dimensions = roundedDimensions(profile);
   const lengthPlusGirth = dimensions.length + 2 * (dimensions.width + dimensions.height);
   if (profile.weightLb > 70 || lengthPlusGirth > 130) {
-    throw new ShippingQuoteError("This package exceeds USPS Ground Advantage limits. Please contact FleetGo for a shipping quote.", 422);
+    throw new ShippingQuoteError("This package exceeds USPS Ground Advantage limits. Please contact MegaStockUS for a shipping quote.", 422);
   }
 
   const token = await getUspsToken();

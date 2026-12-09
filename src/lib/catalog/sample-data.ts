@@ -6,10 +6,10 @@ import type {
 } from "./types";
 
 export const siteSettings: SiteSettings = {
-  siteName: "FleetGo",
+  siteName: "MegaStockUS",
   tagline: "Auto & semi truck parts, delivered with confidence.",
   phone: "(800) 555-0188",
-  email: "parts@fleetgo.com",
+  email: "parts@megastockus.com",
   address: "1200 Commerce Blvd, Dallas, TX 75201",
   googleSiteVerification: "vc3oczqIUYx-ait-C-ZPLNa6SAQCuN8UkL5sO-ijF2Q",
 };
@@ -82,7 +82,7 @@ export const categories: CatalogCategory[] = [
 ];
 
 export const brands: CatalogBrand[] = [
-  { id: "br-fleetpro", title: "FleetPro", slug: "fleetpro", description: "FleetGo house performance line." },
+  { id: "br-fleetpro", title: "FleetPro", slug: "fleetpro", description: "MegaStockUS house performance line." },
   { id: "br-haulmax", title: "HaulMax", slug: "haulmax", description: "Class 8 focused components." },
   { id: "br-roadguard", title: "RoadGuard", slug: "roadguard", description: "Braking and safety specialists." },
   { id: "br-clearbeam", title: "ClearBeam", slug: "clearbeam", description: "LED lighting for trucks." },

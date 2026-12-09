@@ -12,7 +12,7 @@ export const revalidate = 120;
 
 export const metadata: Metadata = {
   title: "Shop all parts",
-  description: "Browse FleetGo auto and semi truck parts by category, brand, and duty class.",
+  description: "Browse MegaStockUS auto and semi truck parts by category, brand, and duty class.",
   alternates: { canonical: "/shop" },
 };
 

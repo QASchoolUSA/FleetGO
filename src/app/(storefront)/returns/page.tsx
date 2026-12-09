@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Return Policy",
-  description: "Eligible FleetGo parts may be returned within 30 days. Return shipping is covered by FleetGo.",
+  description: "Eligible MegaStockUS parts may be returned within 30 days. Return shipping is covered by MegaStockUS.",
   alternates: { canonical: "/returns" },
 };
 
@@ -15,7 +15,7 @@ export default function ReturnsPage() {
       </h1>
       <p className="mt-4 text-[15px] leading-relaxed text-[var(--ink-muted)]">
         Eligible parts may be returned within <strong className="font-semibold text-[var(--ink)]">30 calendar days of delivery</strong>.
-        FleetGo covers return shipping for approved returns.
+        MegaStockUS covers return shipping for approved returns.
       </p>
       <p className="mt-2 text-xs text-[var(--ink-muted)]">Last updated: November 26, 2026</p>
 
@@ -37,8 +37,8 @@ export default function ReturnsPage() {
         <ol className="list-decimal space-y-2 pl-5 text-[15px] leading-relaxed text-[var(--ink-muted)]">
           <li>
             Contact{" "}
-            <a href="mailto:parts@fleetgo.com" className="font-medium text-[var(--field)] hover:underline">
-              parts@fleetgo.com
+            <a href="mailto:parts@megastockus.com" className="font-medium text-[var(--field)] hover:underline">
+              parts@megastockus.com
             </a>{" "}
             within 30 days of delivery with your order number, SKU, and reason for return.
           </li>
@@ -46,7 +46,7 @@ export default function ReturnsPage() {
           <li>Pack the part securely and include the authorization number with the return.</li>
         </ol>
         <p className="text-[15px] leading-relaxed text-[var(--ink-muted)]">
-          FleetGo covers approved return shipping. Original outbound shipping charges are refunded when an order was
+          MegaStockUS covers approved return shipping. Original outbound shipping charges are refunded when an order was
           fulfilled incorrectly or arrived damaged; otherwise, outbound shipping charges are non-refundable.
         </p>
       </section>

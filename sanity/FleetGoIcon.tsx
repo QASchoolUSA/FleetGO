@@ -1,6 +1,6 @@
 import { fleetGoBrand } from "./theme";
 
-/** Workspace icon — FleetGo mark (Apollo blue + scarlet) */
+/** Workspace icon — MegaStockUS mark (Apollo blue + scarlet) */
 export function FleetGoIcon() {
   return (
     <svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden focusable="false">
@@ -15,8 +15,8 @@ export function FleetGoIcon() {
         fontWeight="700"
         letterSpacing="0.04em"
       >
-        F
-        <tspan fill={fleetGoBrand.signal}>G</tspan>
+        M
+        <tspan fill={fleetGoBrand.signal}>S</tspan>
       </text>
     </svg>
   );

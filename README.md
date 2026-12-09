@@ -1,4 +1,4 @@
-# FleetGo
+# MegaStockUS
 
 Professional auto & semi truck parts ecommerce — Next.js, Sanity, Stripe.
 

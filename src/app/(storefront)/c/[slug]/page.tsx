@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!category) return { title: "Category" };
   return {
     title: category.title,
-    description: category.description || `Shop ${category.title} at FleetGo.`,
+    description: category.description || `Shop ${category.title} at MegaStockUS.`,
     alternates: { canonical: `/c/${slug}` },
   };
 }

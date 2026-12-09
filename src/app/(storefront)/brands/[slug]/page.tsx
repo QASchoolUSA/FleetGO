@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!brand) return { title: "Brand" };
   return {
     title: brand.title,
-    description: brand.description || `Shop ${brand.title} parts at FleetGo.`,
+    description: brand.description || `Shop ${brand.title} parts at MegaStockUS.`,
     alternates: { canonical: `/brands/${slug}` },
   };
 }

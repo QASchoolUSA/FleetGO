@@ -63,7 +63,7 @@ export function Header({ navCategories }: { navCategories: CatalogCategory[] }) 
 
           <Link href="/" className="shrink-0">
             <span className="font-[family-name:var(--font-display)] text-2xl font-semibold uppercase tracking-[0.04em] text-[var(--field)] sm:text-3xl">
-              Fleet<span className="text-[var(--signal)]">Go</span>
+              MegaStock<span className="text-[var(--signal)]">US</span>
             </span>
           </Link>
 
@@ -136,7 +136,7 @@ export function Header({ navCategories }: { navCategories: CatalogCategory[] }) 
           <div className="absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col bg-[var(--surface)] shadow-xl">
             <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-3">
               <span className="font-[family-name:var(--font-display)] text-xl font-semibold uppercase tracking-[0.04em] text-[var(--field)]">
-                Fleet<span className="text-[var(--signal)]">Go</span>
+                MegaStock<span className="text-[var(--signal)]">US</span>
               </span>
               <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close">
                 <X className="h-5 w-5" strokeWidth={1.5} />

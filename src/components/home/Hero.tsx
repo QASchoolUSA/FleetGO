@@ -36,8 +36,8 @@ export function Hero() {
           className="max-w-xl md:ml-auto"
         >
           <p className="font-[family-name:var(--font-display)] text-5xl font-semibold uppercase leading-none tracking-[0.04em] sm:text-6xl md:text-7xl lg:text-8xl">
-            <span className="text-white">Fleet</span>
-            <span className="text-[var(--signal)]">Go</span>
+            <span className="text-white">MegaStock</span>
+            <span className="text-[var(--signal)]">US</span>
           </p>
           <h1 className="mt-5 max-w-xl font-[family-name:var(--font-display)] text-2xl font-semibold uppercase leading-tight tracking-wide text-white/95 sm:text-3xl md:text-4xl">
             Parts that keep fleets moving

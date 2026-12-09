@@ -48,7 +48,7 @@ export async function quoteCartShipping(
 
     const profile = getPackageProfileForProduct(product);
     if (!profile) {
-      throw new ShippingQuoteError(`Shipping package details are not available for ${product.sku}. Please contact FleetGo for a quote.`, 422);
+      throw new ShippingQuoteError(`Shipping package details are not available for ${product.sku}. Please contact MegaStockUS for a quote.`, 422);
     }
 
     prepared.push({ product, quantity: item.quantity, profile });

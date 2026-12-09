@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold uppercase tracking-wide text-[var(--navy)]">
+      <h1 className="font-display text-4xl font-semibold uppercase tracking-wide text-[var(--navy)]">
         Contact
       </h1>
       <p className="mt-4 text-[var(--ink-muted)]">

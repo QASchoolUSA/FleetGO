@@ -6,13 +6,40 @@ import { productFitsVehicle, vehicleLabel } from "@/lib/vehicles";
 
 export function FitmentBadge({ fitment }: { fitment: ProductFitment[] }) {
   const vehicle = useGarage((s) => s.vehicle);
-  if (!vehicle) return null;
+  const openFinder = useGarage((s) => s.openFinder);
+
+  if (!vehicle) {
+    return (
+      <button
+        type="button"
+        onClick={openFinder}
+        className="inline-flex items-center rounded-md border border-[var(--line)] bg-[var(--surface-muted)] px-3 py-1.5 text-xs font-medium text-[var(--navy)] transition-colors hover:border-[var(--field)]/40"
+      >
+        Select your vehicle to check fitment
+      </button>
+    );
+  }
+
   const fits = productFitsVehicle(fitment, vehicle);
-  if (!fits) return null;
+
+  if (fits) {
+    return (
+      <p className="inline-flex items-center rounded-md bg-[var(--field)] px-3 py-1.5 text-xs font-medium text-white">
+        Fits your vehicle · {vehicleLabel(vehicle)}
+      </p>
+    );
+  }
 
   return (
-    <p className="mt-3 inline-flex items-center rounded-md bg-[var(--field)] px-3 py-1.5 text-xs font-medium text-white">
-      Fits your vehicle · {vehicleLabel(vehicle)}
+    <p className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-md border border-[var(--line)] bg-[var(--surface-muted)] px-3 py-1.5 text-xs font-medium text-[var(--ink-muted)]">
+      <span>Not a confirmed fit for {vehicleLabel(vehicle)}</span>
+      <button
+        type="button"
+        onClick={openFinder}
+        className="font-semibold text-[var(--field)] hover:underline"
+      >
+        Change vehicle
+      </button>
     </p>
   );
 }

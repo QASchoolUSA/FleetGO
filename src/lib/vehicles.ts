@@ -108,6 +108,39 @@ export function listEngines(
   return catalog[make]?.[model]?.engines ?? [];
 }
 
+/** All discrete years in the catalog (newest first) — for Year → Make → Model flow. */
+export function listAllYears(catalog: VehicleCatalog = vehicleCatalog): number[] {
+  const years = new Set<number>();
+  for (const models of Object.values(catalog)) {
+    for (const entry of Object.values(models)) {
+      for (const y of entry.years) years.add(y);
+    }
+  }
+  return [...years].sort((a, b) => b - a);
+}
+
+export function listMakesForYear(
+  year: number,
+  catalog: VehicleCatalog = vehicleCatalog,
+): string[] {
+  return Object.keys(catalog)
+    .filter((make) =>
+      Object.values(catalog[make] ?? {}).some((entry) => entry.years.includes(year)),
+    )
+    .sort((a, b) => a.localeCompare(b));
+}
+
+export function listModelsForYearMake(
+  year: number,
+  make: string,
+  catalog: VehicleCatalog = vehicleCatalog,
+): string[] {
+  const models = catalog[make] ?? {};
+  return Object.keys(models)
+    .filter((model) => models[model].years.includes(year))
+    .sort((a, b) => a.localeCompare(b));
+}
+
 export function vehicleInCatalog(
   vehicle: GarageVehicle,
   catalog: VehicleCatalog,

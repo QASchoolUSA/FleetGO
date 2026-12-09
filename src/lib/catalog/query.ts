@@ -128,10 +128,13 @@ export function applyProductQuery(
   return result;
 }
 
-export function countActiveFilters(opts: ProductQueryOpts, options?: { ignoreCategory?: boolean }) {
+export function countActiveFilters(
+  opts: ProductQueryOpts,
+  options?: { ignoreCategory?: boolean; ignoreBrand?: boolean },
+) {
   let n = 0;
   if (opts.duty && opts.duty !== "all") n += 1;
-  if (opts.brand) n += 1;
+  if (!options?.ignoreBrand && opts.brand) n += 1;
   if (!options?.ignoreCategory && opts.category) n += 1;
   if (typeof opts.minPrice === "number" || typeof opts.maxPrice === "number") n += 1;
   if (opts.inStock) n += 1;

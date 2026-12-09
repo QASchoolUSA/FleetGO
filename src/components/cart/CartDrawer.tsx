@@ -36,7 +36,7 @@ export function CartDrawer() {
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-4">
-              <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold uppercase tracking-wide text-[var(--navy)]">
+              <h2 className="font-display text-xl font-semibold uppercase tracking-wide text-[var(--navy)]">
                 Your cart
               </h2>
               <button type="button" onClick={closeCart} aria-label="Close cart">
@@ -51,7 +51,7 @@ export function CartDrawer() {
                   <Link
                     href="/shop"
                     onClick={closeCart}
-                    className="rounded-md bg-[var(--field)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--navy)]"
+                    className="inline-flex h-10 items-center rounded-md bg-[var(--field)] px-4 text-sm font-semibold text-white transition-colors hover:bg-[var(--navy)]"
                   >
                     Browse parts
                   </Link>

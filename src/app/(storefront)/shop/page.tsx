@@ -1,10 +1,11 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ActiveFilterChips } from "@/components/catalog/ActiveFilterChips";
 import { CatalogControls } from "@/components/catalog/CatalogControls";
 import { CatalogControlsFallback } from "@/components/catalog/CatalogControlsFallback";
 import { ProductGrid } from "@/components/catalog/ProductGrid";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { PageShell } from "@/components/ui/PageShell";
 import { getCatalog } from "@/lib/catalog/adapter";
 import { parseProductQuery } from "@/lib/catalog/query";
 
@@ -29,17 +30,11 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
   ]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
-      <nav className="mb-4 text-sm text-[var(--ink-muted)]">
-        <Link href="/" className="transition-colors hover:text-[var(--navy)]">
-          Home
-        </Link>
-        <span className="mx-1.5 text-[var(--line)]">/</span>
-        <span className="text-[var(--navy)]">Shop</span>
-      </nav>
+    <PageShell>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Shop" }]} />
 
       <div className="mb-6 sm:mb-8">
-        <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold uppercase tracking-wide text-[var(--navy)] sm:text-4xl">
+        <h1 className="font-display text-3xl font-semibold uppercase tracking-wide text-[var(--navy)] sm:text-4xl">
           Shop all parts
         </h1>
         <p className="mt-2 text-sm text-[var(--ink-muted)]">
@@ -62,6 +57,6 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
         </Suspense>
         <ProductGrid products={products} filterByVehicle />
       </div>
-    </div>
+    </PageShell>
   );
 }

@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
+import { useGarage } from "@/lib/garage/store";
 
 export function Hero() {
+  const openFinder = useGarage((s) => s.openFinder);
+
   return (
     <section className="relative isolate min-h-[72vh] overflow-hidden bg-[var(--navy-deep)] text-white md:min-h-[78vh]">
       {/* Full-bleed truck — left-weighted so the cab stays in frame */}
@@ -35,11 +38,11 @@ export function Hero() {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-xl md:ml-auto"
         >
-          <p className="font-[family-name:var(--font-display)] text-5xl font-semibold uppercase leading-none tracking-[0.04em] sm:text-6xl md:text-7xl lg:text-8xl">
+          <p className="font-display text-5xl font-semibold uppercase leading-none tracking-[0.04em] sm:text-6xl md:text-7xl lg:text-8xl">
             <span className="text-white">MegaStock</span>
             <span className="text-[var(--signal)]">US</span>
           </p>
-          <h1 className="mt-5 max-w-xl font-[family-name:var(--font-display)] text-2xl font-semibold uppercase leading-tight tracking-wide text-white/95 sm:text-3xl md:text-4xl">
+          <h1 className="mt-5 max-w-xl font-display text-2xl font-semibold uppercase leading-tight tracking-wide text-white/95 sm:text-3xl md:text-4xl">
             Parts that keep fleets moving
           </h1>
           <p className="mt-4 max-w-md text-base text-white/80 sm:text-lg">
@@ -52,12 +55,13 @@ export function Hero() {
             >
               Shop parts
             </Link>
-            <Link
-              href="/c/wheel-end-hub-assemblies"
+            <button
+              type="button"
+              onClick={openFinder}
               className="inline-flex h-12 items-center justify-center rounded-md border border-white/35 bg-[var(--navy-deep)]/50 px-6 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:border-white/55 hover:bg-[var(--navy-deep)]/70"
             >
-              Wheel end hubs
-            </Link>
+              Select your vehicle
+            </button>
           </div>
         </motion.div>
       </div>

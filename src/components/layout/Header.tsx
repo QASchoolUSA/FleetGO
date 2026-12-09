@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Menu, ShoppingCart, Truck, X } from "lucide-react";
 import { useCart } from "@/lib/cart/store";
 import { useGarage } from "@/lib/garage/store";
@@ -12,8 +12,18 @@ import { CartDrawer } from "@/components/cart/CartDrawer";
 import { cn } from "@/lib/format";
 import type { CatalogCategory } from "@/lib/catalog/types";
 
-export function Header({ navCategories }: { navCategories: CatalogCategory[] }) {
+export function Header({
+  navCategories,
+  allCategories,
+}: {
+  navCategories: CatalogCategory[];
+  allCategories: CatalogCategory[];
+}) {
   const nav = navCategories.map((cat) => ({
+    href: `/c/${cat.slug}`,
+    label: cat.title,
+  }));
+  const drawerCategories = allCategories.map((cat) => ({
     href: `/c/${cat.slug}`,
     label: cat.title,
   }));
@@ -21,8 +31,10 @@ export function Header({ navCategories }: { navCategories: CatalogCategory[] }) 
   const count = useCart((s) => s.items.reduce((n, i) => n + i.quantity, 0));
   const openCart = useCart((s) => s.openCart);
   const vehicle = useGarage((s) => s.vehicle);
+  const finderOpen = useGarage((s) => s.finderOpen);
+  const openFinder = useGarage((s) => s.openFinder);
+  const closeFinder = useGarage((s) => s.closeFinder);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [finderOpen, setFinderOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -62,19 +74,21 @@ export function Header({ navCategories }: { navCategories: CatalogCategory[] }) 
           </button>
 
           <Link href="/" className="shrink-0">
-            <span className="font-[family-name:var(--font-display)] text-2xl font-semibold uppercase tracking-[0.04em] text-[var(--field)] sm:text-3xl">
+            <span className="font-display text-2xl font-semibold uppercase tracking-[0.04em] text-[var(--field)] sm:text-3xl">
               MegaStock<span className="text-[var(--signal)]">US</span>
             </span>
           </Link>
 
           <div className="mx-2 hidden min-w-0 flex-1 md:block">
-            <SearchBar />
+            <Suspense fallback={<div className="h-11 w-full rounded-md border border-[var(--line)] bg-[var(--surface-muted)]" />}>
+              <SearchBar />
+            </Suspense>
           </div>
 
           <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
             <button
               type="button"
-              onClick={() => setFinderOpen(true)}
+              onClick={openFinder}
               className="hidden items-center gap-2 rounded-md border border-[var(--line)] bg-[var(--surface-muted)] px-3 py-2 text-left text-sm text-[var(--ink)] transition-colors hover:border-[var(--field)]/40 hover:bg-[var(--field)]/5 lg:inline-flex"
             >
               <Truck className="h-4 w-4 text-[var(--field)]" strokeWidth={1.5} />
@@ -101,7 +115,24 @@ export function Header({ navCategories }: { navCategories: CatalogCategory[] }) 
         </div>
 
         <div className="border-t border-[var(--line)] px-4 py-2 md:hidden">
-          <SearchBar compact />
+          <div className="flex items-center gap-2">
+            <div className="min-w-0 flex-1">
+              <Suspense fallback={<div className="h-10 w-full rounded-md border border-[var(--line)] bg-[var(--surface-muted)]" />}>
+                <SearchBar compact />
+              </Suspense>
+            </div>
+            <button
+              type="button"
+              onClick={openFinder}
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-md border border-[var(--line)] bg-[var(--surface-muted)] px-2.5 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--field)]/40"
+              aria-label={vehicle ? `Vehicle: ${vehicleLabel(vehicle)}` : "Select your vehicle"}
+            >
+              <Truck className="h-4 w-4 text-[var(--field)]" strokeWidth={1.5} />
+              <span className="max-w-[4.5rem] truncate sm:max-w-[7rem]">
+                {vehicle ? `${vehicle.year}` : "Vehicle"}
+              </span>
+            </button>
+          </div>
         </div>
 
         <nav className="hidden border-t border-[var(--line)] lg:block">
@@ -121,6 +152,12 @@ export function Header({ navCategories }: { navCategories: CatalogCategory[] }) 
                 {item.label}
               </Link>
             ))}
+            <Link
+              href="/#categories"
+              className="whitespace-nowrap px-3 py-2.5 text-sm font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--field)]"
+            >
+              All categories
+            </Link>
           </div>
         </nav>
       </header>
@@ -135,7 +172,7 @@ export function Header({ navCategories }: { navCategories: CatalogCategory[] }) 
           />
           <div className="absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col bg-[var(--surface)] shadow-xl">
             <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-3">
-              <span className="font-[family-name:var(--font-display)] text-xl font-semibold uppercase tracking-[0.04em] text-[var(--field)]">
+              <span className="font-display text-xl font-semibold uppercase tracking-[0.04em] text-[var(--field)]">
                 MegaStock<span className="text-[var(--signal)]">US</span>
               </span>
               <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close">
@@ -147,7 +184,7 @@ export function Header({ navCategories }: { navCategories: CatalogCategory[] }) 
                 type="button"
                 onClick={() => {
                   setMobileOpen(false);
-                  setFinderOpen(true);
+                  openFinder();
                 }}
                 className="mb-3 flex w-full items-center gap-2 rounded-md border border-[var(--line)] bg-[var(--surface-muted)] px-3 py-3 text-left text-sm"
               >
@@ -161,7 +198,7 @@ export function Header({ navCategories }: { navCategories: CatalogCategory[] }) 
               >
                 Shop all
               </Link>
-              {nav.map((item) => (
+              {drawerCategories.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
@@ -171,6 +208,13 @@ export function Header({ navCategories }: { navCategories: CatalogCategory[] }) 
                   {item.label}
                 </Link>
               ))}
+              <Link
+                href="/#categories"
+                onClick={() => setMobileOpen(false)}
+                className="block rounded-md px-3 py-2.5 text-sm font-medium text-[var(--field)]"
+              >
+                All categories
+              </Link>
               <div className="my-3 h-px bg-[var(--line)]" />
               <Link href="/about" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm">
                 About
@@ -183,17 +227,8 @@ export function Header({ navCategories }: { navCategories: CatalogCategory[] }) 
         </div>
       )}
 
-      <VehicleFinder open={finderOpen} onClose={() => setFinderOpen(false)} />
+      <VehicleFinder open={finderOpen} onClose={closeFinder} />
       <CartDrawer />
-
-      <button
-        type="button"
-        onClick={() => setFinderOpen(true)}
-        className="fixed bottom-20 right-4 z-40 inline-flex items-center gap-2 rounded-md bg-[var(--field)] px-4 py-3 text-sm font-medium text-white shadow-md transition-colors hover:bg-[var(--navy)] lg:hidden"
-      >
-        <Truck className="h-4 w-4" strokeWidth={1.5} />
-        Vehicle
-      </button>
     </>
   );
 }

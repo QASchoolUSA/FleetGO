@@ -5,13 +5,15 @@ import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { useGarage } from "@/lib/garage/store";
 import {
+  listAllYears,
   listEngines,
-  listMakes,
-  listModels,
-  listYears,
+  listMakesForYear,
+  listModelsForYearMake,
   vehicleInCatalog,
   type VehicleCatalog,
 } from "@/lib/vehicles";
+import { Button } from "@/components/ui/Button";
+import { Select } from "@/components/ui/Input";
 
 export function VehicleFinder({
   open,
@@ -27,9 +29,9 @@ export function VehicleFinder({
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState(false);
   const [staleSaved, setStaleSaved] = useState(false);
+  const [year, setYear] = useState("");
   const [make, setMake] = useState("");
   const [model, setModel] = useState("");
-  const [year, setYear] = useState("");
   const [engine, setEngine] = useState("");
 
   useEffect(() => {
@@ -50,23 +52,23 @@ export function VehicleFinder({
 
         if (vehicle) {
           if (vehicleInCatalog(vehicle, next)) {
+            setYear(String(vehicle.year));
             setMake(vehicle.make);
             setModel(vehicle.model);
-            setYear(String(vehicle.year));
             setEngine(vehicle.engine ?? "");
             setStaleSaved(false);
           } else {
+            setYear("");
             setMake("");
             setModel("");
-            setYear("");
             setEngine("");
             setStaleSaved(true);
             clearVehicle();
           }
         } else {
+          setYear("");
           setMake("");
           setModel("");
-          setYear("");
           setEngine("");
           setStaleSaved(false);
         }
@@ -87,24 +89,27 @@ export function VehicleFinder({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- open-driven fetch
   }, [open]);
 
-  const makes = useMemo(
-    () => (catalog ? listMakes(catalog) : []),
+  const years = useMemo(
+    () => (catalog ? listAllYears(catalog) : []),
     [catalog],
   );
-  const models = useMemo(
-    () => (catalog && make ? listModels(make, catalog) : []),
-    [catalog, make],
+  const makes = useMemo(
+    () => (catalog && year ? listMakesForYear(Number(year), catalog) : []),
+    [catalog, year],
   );
-  const years = useMemo(
-    () => (catalog && make && model ? listYears(make, model, catalog) : []),
-    [catalog, make, model],
+  const models = useMemo(
+    () =>
+      catalog && year && make
+        ? listModelsForYearMake(Number(year), make, catalog)
+        : [],
+    [catalog, year, make],
   );
   const engines = useMemo(
     () => (catalog && make && model ? listEngines(make, model, catalog) : []),
     [catalog, make, model],
   );
 
-  const emptyCatalog = !loading && catalog !== null && makes.length === 0;
+  const emptyCatalog = !loading && catalog !== null && years.length === 0;
 
   function save() {
     if (!make || !model || !year) return;
@@ -145,13 +150,13 @@ export function VehicleFinder({
               <div>
                 <h2
                   id="vehicle-finder-title"
-                  className="font-[family-name:var(--font-display)] text-2xl font-semibold uppercase tracking-wide text-[var(--navy)]"
+                  className="font-display text-2xl font-semibold uppercase tracking-wide text-[var(--navy)]"
                 >
                   Find parts that fit
                 </h2>
                 <p className="mt-1 text-sm text-[var(--ink-muted)]">
-                  Only vehicles we stock parts for — we&apos;ll show and badge
-                  compatible parts across the catalog.
+                  Year, make, model — we&apos;ll show and badge compatible parts
+                  across the catalog.
                 </p>
               </div>
               <button
@@ -187,52 +192,15 @@ export function VehicleFinder({
             ) : (
               <div className="grid gap-3 sm:grid-cols-2">
                 <label className="block text-sm">
-                  <span className="mb-1 block font-medium">Make</span>
-                  <select
-                    value={make}
-                    onChange={(e) => {
-                      setMake(e.target.value);
-                      setModel("");
-                      setYear("");
-                      setEngine("");
-                    }}
-                    className="h-11 w-full rounded-md border border-[var(--line)] bg-white px-3"
-                  >
-                    <option value="">Select make</option>
-                    {makes.map((m) => (
-                      <option key={m} value={m}>
-                        {m}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="block text-sm">
-                  <span className="mb-1 block font-medium">Model</span>
-                  <select
-                    value={model}
-                    disabled={!make}
-                    onChange={(e) => {
-                      setModel(e.target.value);
-                      setYear("");
-                      setEngine("");
-                    }}
-                    className="h-11 w-full rounded-md border border-[var(--line)] bg-white px-3 disabled:opacity-50"
-                  >
-                    <option value="">Select model</option>
-                    {models.map((m) => (
-                      <option key={m} value={m}>
-                        {m}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="block text-sm">
                   <span className="mb-1 block font-medium">Year</span>
-                  <select
+                  <Select
                     value={year}
-                    disabled={!model}
-                    onChange={(e) => setYear(e.target.value)}
-                    className="h-11 w-full rounded-md border border-[var(--line)] bg-white px-3 disabled:opacity-50"
+                    onChange={(e) => {
+                      setYear(e.target.value);
+                      setMake("");
+                      setModel("");
+                      setEngine("");
+                    }}
                   >
                     <option value="">Select year</option>
                     {years.map((y) => (
@@ -240,15 +208,51 @@ export function VehicleFinder({
                         {y}
                       </option>
                     ))}
-                  </select>
+                  </Select>
+                </label>
+                <label className="block text-sm">
+                  <span className="mb-1 block font-medium">Make</span>
+                  <Select
+                    value={make}
+                    disabled={!year}
+                    onChange={(e) => {
+                      setMake(e.target.value);
+                      setModel("");
+                      setEngine("");
+                    }}
+                  >
+                    <option value="">Select make</option>
+                    {makes.map((m) => (
+                      <option key={m} value={m}>
+                        {m}
+                      </option>
+                    ))}
+                  </Select>
+                </label>
+                <label className="block text-sm">
+                  <span className="mb-1 block font-medium">Model</span>
+                  <Select
+                    value={model}
+                    disabled={!make}
+                    onChange={(e) => {
+                      setModel(e.target.value);
+                      setEngine("");
+                    }}
+                  >
+                    <option value="">Select model</option>
+                    {models.map((m) => (
+                      <option key={m} value={m}>
+                        {m}
+                      </option>
+                    ))}
+                  </Select>
                 </label>
                 <label className="block text-sm">
                   <span className="mb-1 block font-medium">Engine (optional)</span>
-                  <select
+                  <Select
                     value={engine}
                     disabled={!model || engines.length === 0}
                     onChange={(e) => setEngine(e.target.value)}
-                    className="h-11 w-full rounded-md border border-[var(--line)] bg-white px-3 disabled:opacity-50"
                   >
                     <option value="">Any</option>
                     {engines.map((eng) => (
@@ -256,37 +260,38 @@ export function VehicleFinder({
                         {eng}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                 </label>
               </div>
             )}
 
             <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-              <button
+              <Button
                 type="button"
+                variant="secondary"
                 onClick={save}
                 disabled={
                   loading || emptyCatalog || loadError || !make || !model || !year
                 }
-                className="h-11 flex-1 rounded-md bg-[var(--field)] font-semibold text-white transition-colors hover:bg-[var(--navy)] disabled:opacity-40"
+                className="flex-1"
               >
                 Save vehicle
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
+                variant="ghost"
                 onClick={() => {
                   clearVehicle();
+                  setYear("");
                   setMake("");
                   setModel("");
-                  setYear("");
                   setEngine("");
                   setStaleSaved(false);
                   onClose();
                 }}
-                className="h-11 rounded-md border border-[var(--line)] px-4 font-medium"
               >
                 Clear
-              </button>
+              </Button>
             </div>
           </motion.div>
         </div>

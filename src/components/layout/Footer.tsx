@@ -6,7 +6,7 @@ export function Footer({ shopCategories }: { shopCategories: CatalogCategory[] }
     <footer className="mt-auto bg-[var(--field)] text-white">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-4 md:gap-10">
         <div className="md:col-span-1">
-          <p className="font-[family-name:var(--font-display)] text-2xl font-semibold uppercase tracking-[0.04em]">
+          <p className="font-display text-2xl font-semibold uppercase tracking-[0.04em]">
             MegaStock<span className="text-[var(--signal)]">US</span>
           </p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/70">

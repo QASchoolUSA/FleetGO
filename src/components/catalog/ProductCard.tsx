@@ -39,26 +39,26 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
           imageClassName="transition-transform duration-300 ease-out max-md:group-hover:scale-100 md:group-hover:scale-[1.03]"
         />
         {fits ? (
-          <span className="absolute left-1.5 top-1.5 max-w-[calc(100%-0.75rem)] truncate rounded bg-[var(--field)] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-white sm:left-2 sm:top-2 sm:px-2 sm:py-1 sm:text-[10px]">
+          <span className="absolute left-1.5 top-1.5 max-w-[calc(100%-0.75rem)] truncate rounded bg-[var(--field)] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white sm:left-2 sm:top-2 sm:px-2 sm:py-1">
             Fits
             <span className="hidden sm:inline"> your vehicle</span>
           </span>
         ) : null}
       </Link>
-      <div className="space-y-1 p-2.5 sm:space-y-1.5 sm:p-3.5">
-        <p className="truncate text-[10px] font-medium uppercase tracking-wide text-[var(--ink-muted)] sm:text-[11px]">
+      <div className="space-y-1.5 p-2.5 sm:p-3.5">
+        <p className="truncate text-[11px] font-medium uppercase tracking-wide text-[var(--ink-muted)]">
           {product.brand}
         </p>
         <Link
           href={`/p/${product.slug}`}
-          className="line-clamp-2 block min-h-[2.25rem] text-[13px] font-medium leading-snug text-[var(--navy)] transition-colors hover:text-[var(--field)] sm:min-h-[2.5rem] sm:text-sm"
+          className="line-clamp-2 block min-h-[2.5rem] text-[13px] font-medium leading-snug text-[var(--navy)] transition-colors hover:text-[var(--field)] sm:text-sm"
         >
           {product.title}
         </Link>
         <p className="hidden text-xs tabular-nums text-[var(--ink-muted)] sm:block">
           SKU {product.sku}
         </p>
-        <div className="flex items-end justify-between gap-2 pt-0.5 sm:pt-1">
+        <div className="flex items-end justify-between gap-2 pt-0.5">
           <div className="min-w-0">
             <p className="text-[15px] font-semibold tabular-nums text-[var(--navy)] sm:text-base">
               {formatMoney(product.price, product.currency)}
@@ -71,7 +71,7 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
           </div>
           <span
             className={cn(
-              "shrink-0 pb-0.5 text-[10px] font-medium text-[var(--ink-muted)] sm:text-[11px]",
+              "shrink-0 pb-0.5 text-[11px] font-medium text-[var(--ink-muted)]",
               product.stockStatus === "out_of_stock" && "text-[var(--signal)]",
             )}
           >

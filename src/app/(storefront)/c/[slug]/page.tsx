@@ -1,12 +1,13 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActiveFilterChips } from "@/components/catalog/ActiveFilterChips";
 import { CatalogControls } from "@/components/catalog/CatalogControls";
 import { CatalogControlsFallback } from "@/components/catalog/CatalogControlsFallback";
 import { ProductGrid } from "@/components/catalog/ProductGrid";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { PageShell } from "@/components/ui/PageShell";
 import { getCatalog } from "@/lib/catalog/adapter";
 import { parseProductQuery } from "@/lib/catalog/query";
 import { breadcrumbJsonLd } from "@/lib/seo";
@@ -49,7 +50,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   ]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
+    <PageShell>
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -58,20 +59,16 @@ export default async function CategoryPage({ params, searchParams }: Props) {
         ])}
       />
 
-      <nav className="mb-4 text-sm text-[var(--ink-muted)]">
-        <Link href="/" className="transition-colors hover:text-[var(--navy)]">
-          Home
-        </Link>
-        <span className="mx-1.5 text-[var(--line)]">/</span>
-        <Link href="/shop" className="transition-colors hover:text-[var(--navy)]">
-          Shop
-        </Link>
-        <span className="mx-1.5 text-[var(--line)]">/</span>
-        <span className="text-[var(--navy)]">{category.title}</span>
-      </nav>
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Shop", href: "/shop" },
+          { label: category.title },
+        ]}
+      />
 
       <div className="mb-6 sm:mb-8">
-        <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold uppercase tracking-wide text-[var(--navy)] sm:text-4xl">
+        <h1 className="font-display text-3xl font-semibold uppercase tracking-wide text-[var(--navy)] sm:text-4xl">
           {category.title}
         </h1>
         {category.description ? (
@@ -100,6 +97,6 @@ export default async function CategoryPage({ params, searchParams }: Props) {
         </Suspense>
         <ProductGrid products={products} filterByVehicle />
       </div>
-    </div>
+    </PageShell>
   );
 }

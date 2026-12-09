@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { Minus, Plus } from "lucide-react";
 import { useCart } from "@/lib/cart/store";
 import { formatMoney } from "@/lib/format";
 import { ProductImageFrame } from "@/components/product/ProductImageFrame";
+import { buttonClassName } from "@/components/ui/Button";
 
 export function CartView() {
   const items = useCart((s) => s.items);
@@ -17,7 +19,10 @@ export function CartView() {
         <p className="font-medium text-[var(--navy)]">Your cart is empty</p>
         <Link
           href="/shop"
-          className="mt-4 inline-flex h-11 items-center rounded-md bg-[var(--field)] px-5 text-sm font-semibold text-white transition-colors hover:bg-[var(--navy)]"
+          className={buttonClassName({
+            variant: "secondary",
+            className: "mt-4",
+          })}
         >
           Continue shopping
         </Link>
@@ -43,18 +48,28 @@ export function CartView() {
               </Link>
               <p className="mt-1 text-xs tabular-nums text-[var(--ink-muted)]">SKU {item.sku}</p>
               <p className="mt-2 font-semibold tabular-nums">{formatMoney(item.price, item.currency)}</p>
-              <div className="mt-3 flex items-center gap-3">
-                <input
-                  type="number"
-                  min={1}
-                  value={item.quantity}
-                  onChange={(e) => setQuantity(item.productId, Number(e.target.value) || 1)}
-                  className="h-10 w-20 rounded-md border border-[var(--line)] px-2 tabular-nums"
-                />
+              <div className="mt-3 flex items-center gap-2">
+                <button
+                  type="button"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--line)] transition-colors hover:bg-[var(--surface-muted)]"
+                  onClick={() => setQuantity(item.productId, item.quantity - 1)}
+                  aria-label="Decrease quantity"
+                >
+                  <Minus className="h-3.5 w-3.5" strokeWidth={1.5} />
+                </button>
+                <span className="w-6 text-center text-sm font-medium tabular-nums">{item.quantity}</span>
+                <button
+                  type="button"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--line)] transition-colors hover:bg-[var(--surface-muted)]"
+                  onClick={() => setQuantity(item.productId, item.quantity + 1)}
+                  aria-label="Increase quantity"
+                >
+                  <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />
+                </button>
                 <button
                   type="button"
                   onClick={() => removeItem(item.productId)}
-                  className="text-sm font-medium text-[var(--field)] hover:underline"
+                  className="ml-auto text-sm font-medium text-[var(--field)] hover:underline"
                 >
                   Remove
                 </button>
@@ -73,7 +88,12 @@ export function CartView() {
         </p>
         <Link
           href="/checkout"
-          className="mt-5 flex h-12 items-center justify-center rounded-md bg-[var(--signal)] font-semibold uppercase tracking-wide text-white transition-colors hover:bg-[var(--signal-dark)]"
+          className={buttonClassName({
+            variant: "primary",
+            size: "lg",
+            uppercase: true,
+            className: "mt-5 w-full",
+          })}
         >
           Checkout
         </Link>

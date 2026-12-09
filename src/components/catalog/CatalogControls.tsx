@@ -19,6 +19,7 @@ type Props = {
   categories: CatalogCategory[];
   brands: CatalogBrand[];
   activeCategory?: string;
+  activeBrand?: string;
   resultCount: number;
 };
 
@@ -85,14 +86,17 @@ function FilterPanel({
   categories,
   brands,
   activeCategory,
+  activeBrand,
   onNavigate,
 }: {
   categories: CatalogCategory[];
   brands: CatalogBrand[];
   activeCategory?: string;
+  activeBrand?: string;
   onNavigate?: () => void;
 }) {
   const { duty, brand, minNum, maxNum, inStock, pushParams, pathname } = useCatalogQueryState();
+  const selectedBrand = activeBrand || brand;
   const [minInput, setMinInput] = useState(minNum?.toString() ?? "");
   const [maxInput, setMaxInput] = useState(maxNum?.toString() ?? "");
   const presetId = matchPricePreset(minNum, maxNum);
@@ -279,7 +283,26 @@ function FilterPanel({
         </h3>
         <ul className="mt-2 max-h-48 space-y-0.5 overflow-y-auto pr-1">
           {brands.map((b) => {
-            const active = brand === b.slug;
+            const active = selectedBrand === b.slug;
+            if (activeBrand) {
+              return (
+                <li key={b.id}>
+                  <Link
+                    href={`/brands/${b.slug}`}
+                    onClick={onNavigate}
+                    className={cn(
+                      "flex w-full items-center justify-between rounded-md px-2 py-2 text-left text-sm transition-colors",
+                      active
+                        ? "bg-[var(--surface-muted)] font-semibold text-[var(--navy)]"
+                        : "text-[var(--ink)] hover:bg-[var(--surface-muted)]",
+                    )}
+                  >
+                    {b.title}
+                    {active ? <Check className="h-3.5 w-3.5 text-[var(--field)]" /> : null}
+                  </Link>
+                </li>
+              );
+            }
             return (
               <li key={b.id}>
                 <button
@@ -311,6 +334,7 @@ export function CatalogControls({
   categories,
   brands,
   activeCategory,
+  activeBrand,
   resultCount,
 }: Props) {
   const [open, setOpen] = useState(false);
@@ -328,9 +352,12 @@ export function CatalogControls({
           maxPrice: maxNum,
           inStock,
         },
-        { ignoreCategory: Boolean(activeCategory) },
+        {
+          ignoreCategory: Boolean(activeCategory),
+          ignoreBrand: Boolean(activeBrand),
+        },
       ),
-    [duty, brand, minNum, maxNum, inStock, activeCategory],
+    [duty, brand, minNum, maxNum, inStock, activeCategory, activeBrand],
   );
 
   useEffect(() => {
@@ -403,7 +430,7 @@ export function CatalogControls({
           </div>
           <div className="rounded-lg border border-[var(--line)] bg-white p-4">
             <div className="mb-4 flex items-center justify-between gap-2">
-              <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold uppercase tracking-wide text-[var(--navy)]">
+              <h2 className="font-display text-lg font-semibold uppercase tracking-wide text-[var(--navy)]">
                 Filters
               </h2>
               {activeCount > 0 ? (
@@ -420,6 +447,7 @@ export function CatalogControls({
               categories={categories}
               brands={brands}
               activeCategory={activeCategory}
+              activeBrand={activeBrand}
             />
           </div>
         </aside>
@@ -455,7 +483,7 @@ export function CatalogControls({
                 <div>
                   <h2
                     id="filters-title"
-                    className="font-[family-name:var(--font-display)] text-xl font-semibold uppercase tracking-wide text-[var(--navy)]"
+                    className="font-display text-xl font-semibold uppercase tracking-wide text-[var(--navy)]"
                   >
                     Filters
                   </h2>
@@ -481,6 +509,7 @@ export function CatalogControls({
                   categories={categories}
                   brands={brands}
                   activeCategory={activeCategory}
+                  activeBrand={activeBrand}
                 />
               </div>
               <div className="flex gap-2 border-t border-[var(--line)] p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">

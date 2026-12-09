@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold uppercase tracking-wide text-[var(--navy)]">
+      <h1 className="font-display text-4xl font-semibold uppercase tracking-wide text-[var(--navy)]">
         About MegaStockUS
       </h1>
       <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-[var(--ink-muted)]">
@@ -22,8 +22,8 @@ export default function AboutPage() {
           filter by duty class, and save your vehicle so compatible parts are easy to spot.
         </p>
         <p>
-          In the future, MegaStockUS will sync with barcode-scanned inventory from our mobile catalog app, so stock on
-          the shelf and stock online stay aligned.
+          Orders ship from our U.S. warehouse with USPS Ground Advantage quoted at checkout. If you need a hand matching
+          a part, our parts desk is ready to help.
         </p>
       </div>
     </article>

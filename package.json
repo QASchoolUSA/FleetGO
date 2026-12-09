@@ -2,6 +2,9 @@
   "name": "fleetgo",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -11,7 +14,19 @@
     "cleanup:categories": "tsx scripts/cleanup-sanity-categories.ts",
     "fix:categories": "tsx scripts/fix-sanity-categories.ts",
     "export:amazon": "tsx scripts/export-amazon-flatfile.ts",
+    "export:ebay": "tsx scripts/export-ebay-csv.ts",
+    "export:ebay:missing": "tsx scripts/export-ebay-missing-csv.ts",
+    "export:all": "npm run export:amazon && npm run export:ebay",
+    "verify:exports": "tsx scripts/validate-marketplace-exports.ts",
     "export:google-merchant": "tsx scripts/export-google-merchant-feed.ts",
+    "walmart:auth-check": "tsx scripts/walmart-auth-check.ts",
+    "walmart:price": "tsx scripts/price-walmart-catalog.ts",
+    "walmart:price-published": "tsx scripts/price-published-walmart.ts",
+    "walmart:prepare": "tsx scripts/sync-walmart-catalog.ts",
+    "walmart:verify": "tsx scripts/validate-walmart-exports.ts",
+    "walmart:submit": "tsx scripts/sync-walmart-catalog.ts --submit",
+    "walmart:status": "tsx scripts/sync-walmart-catalog.ts --status",
+    "walmart:specs": "tsx scripts/walmart-fetch-specs.ts",
     "verify:admin-audit": "tsx scripts/verify-admin-audit.ts",
     "typegen": "sanity schema extract && sanity typegen generate"
   },
@@ -40,6 +55,7 @@
     "dotenv": "^18.0.10",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "exceljs": "^4.4.0",
     "sanity-plugin-media": "^6.6.3",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
